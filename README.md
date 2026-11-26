@@ -44,10 +44,10 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <snapshot.json>
 `/output/board.json`, `/output/data.js`, copies `dashboard/` and `screenshots/` to
 `/output`, and writes `/output/dossier.json` with `buildDossier` from
 `vendor/makefun-board.ts` (the kit's library, copied verbatim). It runs twice with
-byte-identical output. Screenshots in `screenshots/` are renders of the dashboard's
-own data and layout, drawn by `tools/render-screenshots.py` (PIL) — no browser is
-installed in this environment, so they are drawn, not photographed, from the same
-board the program writes.
+byte-identical output. Screenshots in `screenshots/` are real renders of the
+dashboard in headless Chromium (1440×900), photographed from the same board the
+program writes — the board, the rank-1 protocol's detail view, and the
+watchlist-only filter.
 
 ## Files
 
