@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="eyebrow">DEFI LLAMA SNAPSHOT &middot; <span id="asOf">—</span> &middot; 758 PROTOCOLS</p>
+  <h1>Token Launch Radar</h1>
+  <p class="lede">Every protocol that records no token yet, ranked by what its launch would be
+  worth — and the exact steps to farm each one before it launches.</p>
+  <div class="chips" id="chips"></div>
+</header>
+
+<section class="model" id="modelBox">
+  <h2>How the value is scored</h2>
+  <p><strong>Implied value = TVL &times; category multiple &times; growth &times; no-token time &times; chains.</strong>
+  The category multiple is what the market already pays per dollar of TVL for live-token
+  protocols in the same category (median market-cap/TVL, winsorized and shrunk toward the
+  global median of 0.205). Growth is the 7-day TVL change, clamped to &minus;50%…+100%.
+  No-token time rewards how long a protocol has run with no token recorded, up to four
+  years. Being on more chains adds up to 20%. No protocol name is ever special-cased —
+  the same formula scores all 198 rows. The live-token protocols are kept apart in the
+  <em>Live tokens</em> tab at their recorded market cap: the market's own value, never a model's.</p>
+  <p class="fine">“Records no token” means DefiLlama records no token for it — not proof it has
+  none. An implied value is this radar's own claim, never a promise that a token will
+  launch, or what it will be worth if it does. Farm plans state costs and times as
+  estimates for the protocol's main chain.</p>
+</section>
+
+<nav class="tabs" role="tablist">
+  <button id="tabBoard" class="tab active" role="tab" aria-selected="true">Ranked board</button>
+  <button id="tabLive" class="tab" role="tab" aria-selected="false">Live tokens · already trading</button>
+</nav>
+
+<section class="controls" id="boardControls">
+  <label>Search <input id="q" type="search" placeholder="Name, slug or category…" autocomplete="off"></label>
+  <label>Category <select id="fCategory"><option value="">All categories</option></select></label>
+  <label>Chain <select id="fChain"><option value="">All chains</option></select></label>
+  <label>Rows <select id="fStatus">
+    <option value="all">All 198 ranked</option>
+    <option value="watchlist">Watchlist only (40)</option>
+    <option value="early">Early finds (below the floor)</option>
+  </select></label>
+  <label>Sort <select id="fSort">
+    <option value="value">Implied value ↓</option>
+    <option value="tvl">TVL ↓</option>
+    <option value="growth">7-day change ↓</option>
+    <option value="age">Age ↓</option>
+    <option value="name">Name A–Z</option>
+  </select></label>
+</section>
+
+<p class="count" id="countLine"></p>
+
+<main>
+  <table id="board" class="board">
+    <thead><tr>
+      <th data-sort="rank">#</th>
+      <th data-sort="name">Protocol</th>
+      <th data-sort="category">Category</th>
+      <th>Chains</th>
+      <th data-sort="tvl">TVL</th>
+      <th data-sort="growth">7d</th>
+      <th data-sort="age">Age</th>
+      <th data-sort="value">Implied value</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <table id="liveTable" class="board hidden">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+      <th>TVL</th><th>Market cap</th><th>MCap / TVL</th><th>7d</th>
+    </tr></thead>
+    <tbody id="liveRows"></tbody>
+  </table>
+
+  <section id="detail" class="detail hidden" aria-live="polite"></section>
+</main>
+
+<footer>
+  <p>Source: DefiLlama protocol snapshot, fetched 2026-11-14. Board: 198 pre-token
+  protocols (40 watchlist + 158 early finds), ranked by model radar-2. Live tab: the
+  24 largest tokens by recorded market cap. Implied values are estimates from the
+  snapshot's own figures; farming any protocol carries smart-contract and market risk,
+  and a protocol may never issue a token.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
