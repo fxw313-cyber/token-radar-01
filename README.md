@@ -1,5 +1,9 @@
 # Token Launch Radar
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/fxw313-cyber/token-radar-01/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/fxw313-cyber/token-radar-01/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 A token launch radar for make.fun's `token-radar-01` bounty ($1,325 in USDC).
 It reads the sealed DefiLlama snapshot (758 protocols, fetched 2026-11-14), ranks
 every pre-token protocol by an implied launch value, and shows the exact steps to
@@ -67,3 +71,7 @@ watchlist-only filter.
 - An implied value is this radar's own claim, never a promise that a token will
   launch or what it will be worth. Farming carries smart-contract and market risk.
 - Gas and time figures in farm plans are estimates for the protocol's main chain.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
